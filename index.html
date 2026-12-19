@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Firing Line</title>
+<meta name="author" content="Seth Maisiri">
+<meta name="description" content="A lightweight browser aim trainer with close quarters, long range, tracking and target switching drills.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Firing Line</h1>
+    <p class="sub">A small aim range for tactical shooters. Four drills, your own sensitivity, nothing to install.</p>
+  </header>
+
+  <div class="modes" role="group" aria-label="Drill">
+    <button class="mode" data-mode="cqb" aria-pressed="true"><span class="mname">Close quarters</span><span class="mdesc">Pop-ups at 6 to 16 m</span><span class="mbest" id="best-cqb"></span></button>
+    <button class="mode" data-mode="long" aria-pressed="false"><span class="mname">Long range</span><span class="mdesc">Scoped shots at 90 to 220 m</span><span class="mbest" id="best-long"></span></button>
+    <button class="mode" data-mode="track" aria-pressed="false"><span class="mname">Tracking</span><span class="mdesc">Stay on a strafing target</span><span class="mbest" id="best-track"></span></button>
+    <button class="mode" data-mode="switch" aria-pressed="false"><span class="mname">Target switching</span><span class="mdesc">Five up, clear them fast</span><span class="mbest" id="best-switch"></span></button>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="c" role="img" aria-label="Aim range view"></canvas>
+    <div class="overlay" id="ov">
+      <div class="card">
+        <h2 id="ovTitle">Close quarters</h2>
+        <p id="ovBody"></p>
+        <dl class="rows" id="ovRows" hidden></dl>
+        <span class="badge" id="ovBadge" hidden>New best</span>
+        <p class="esc" id="ovEsc">Esc pauses a run.</p>
+        <div class="actions">
+          <button class="btn primary" id="go" type="button">Start run</button>
+          <button class="btn" id="end" type="button" hidden>End run</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="note" id="note" role="status"></p>
+
+  <section class="settings" aria-label="Settings">
+    <div class="field"><label for="cm360">Sensitivity, cm per 360°</label><input id="cm360" type="number" min="2" max="250" step="0.5"></div>
+    <div class="field"><label for="dpi">Mouse DPI</label><input id="dpi" type="number" min="100" max="32000" step="50"><button class="btn small" id="dpiOpen" type="button">Measure my DPI</button></div>
+    <div class="field"><label for="fov">Field of view <output id="fovOut"></output></label><input id="fov" type="range" min="60" max="120" step="1"></div>
+    <div class="field"><label for="dur">Run length</label>
+      <select id="dur"><option value="30">30 seconds</option><option value="60">60 seconds</option><option value="90">90 seconds</option></select></div>
+    <div class="field"><label for="aim">Aim mode</label>
+      <select id="aim"><option value="capture">Capture mouse, like in game</option><option value="cursor">Cursor, no capture</option></select></div>
+    <div class="field"><label for="xh">Crosshair</label>
+      <select id="xh"><option value="cross">Cross</option><option value="crossdot">Cross and dot</option><option value="dot">Dot</option><option value="circle">Ring</option></select></div>
+    <div class="field"><label for="xhc">Crosshair color</label><input id="xhc" type="color"></div>
+    <div class="field"><label for="xhs">Crosshair size <output id="xhsOut"></output></label><input id="xhs" type="range" min="6" max="40" step="1"></div>
+    <div class="field"><span class="lab">Sound</span><label class="check" for="snd" style="text-transform:none;letter-spacing:0;font:400 15px var(--body);color:var(--text)"><input id="snd" type="checkbox"> Hit and miss ticks</label></div>
+  </section>
+
+  <section class="dpi" id="dpiPanel" aria-label="Measure your DPI" hidden>
+    <h2>Measure your DPI</h2>
+    <ol>
+      <li>Lay a ruler or tape beside your mouse and pick a distance, such as 10 cm.</li>
+      <li>Press Start. The pointer hides and the page counts mouse movement.</li>
+      <li>Move the mouse in a straight line along the ruler for exactly that distance.</li>
+      <li>Click or press Space to finish. Do it two or three times and the runs are averaged.</li>
+    </ol>
+    <p class="tip">First set Windows pointer speed to 6 of 11 and turn off Enhance pointer precision, or the count will be off. This reads movement the way the browser sees it, which is also what the trainer uses to turn your view.</p>
+    <div class="field"><label for="dpiDist">Distance you will move, cm</label><input id="dpiDist" type="number" min="3" max="60" step="0.5" value="10"></div>
+    <div class="actions">
+      <button class="btn primary" id="dpiStart" type="button">Start measuring</button>
+      <button class="btn" id="dpiClose" type="button">Close</button>
+    </div>
+    <p class="live" id="dpiLive" role="status"></p>
+    <p class="res" id="dpiRes"></p>
+    <div class="actions">
+      <button class="btn primary" id="dpiUse" type="button" hidden>Use DPI</button>
+      <button class="btn" id="dpiClear" type="button" hidden>Clear runs</button>
+    </div>
+  </section>
+  <p class="tip">Set the same cm per 360° you use in game. Browsers can report mouse movement a little differently from a game, so nudge the number until one full turn feels the same. Shooting is a left click, scoping in the long range drill is a hold of the right button.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
